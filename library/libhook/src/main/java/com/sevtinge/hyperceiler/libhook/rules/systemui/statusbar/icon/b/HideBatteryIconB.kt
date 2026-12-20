@@ -49,29 +49,26 @@ object HideBatteryIconB : BaseHook() {
 
         batteryMeterViewClass.findMethodOrNull { name("onBatteryStyleChanged") }?.createHook {
             after { param ->
-                param.thisObject?.let { target ->
-                    hideBatteryIcon(target)
-                    hideChargingIcon(target)
-                }
+                val target = param.thisObject
+                hideBatteryIcon(target)
+                hideChargingIcon(target)
             }
         }
 
         batteryMeterViewClass.findMethodOrNull { name("updateAll") }?.createHook {
             after { param ->
-                param.thisObject?.let { target ->
-                    hideBatteryIcon(target)
-                    hideBatteryPercent(target)
-                    hideChargingIcon(target)
-                }
+                val target = param.thisObject
+                hideBatteryIcon(target)
+                hideBatteryPercent(target)
+                hideChargingIcon(target)
             }
         }
 
         batteryMeterViewClass.findMethodOrNull { name("updateChargeAndText") }?.createHook {
             after { param ->
-                param.thisObject?.let { target ->
-                    hideBatteryPercent(target)
-                    hideChargingIcon(target)
-                }
+                val target = param.thisObject
+                hideBatteryPercent(target)
+                hideChargingIcon(target)
             }
         }
 
@@ -114,8 +111,8 @@ object HideBatteryIconB : BaseHook() {
         hollowViewClass?.findMethodOrNull { name("updateBatteryDrawable") }?.createHook {
             before { param ->
                 if (PrefsBridge.getBoolean(PREF_HIDE_CHARGING)) {
-                    param.thisObject?.setBooleanField("charging", false)
-                    param.thisObject?.setBooleanField("quickCharging", false)
+                    param.thisObject.setBooleanField("charging", false)
+                    param.thisObject.setBooleanField("quickCharging", false)
                 }
             }
         }
