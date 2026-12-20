@@ -67,6 +67,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.tiles.Reduc
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.tiles.SnowLeopardModeTile;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.tiles.SunlightModeTile;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.tiles.TaplusTile;
+import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.tiles.TileOpenInFreeform;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.lockscreen.AllowThirdLockScreenUseFace;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.lockscreen.BlurButton;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.lockscreen.ChargingCVP;
@@ -250,6 +251,7 @@ public class SystemUIV extends BaseLoad {
         initHook(new QSGrid(), PrefsBridge.getBoolean("system_control_center_old_enable"));
         initHook(new QQSGrid(), PrefsBridge.getBoolean("system_control_center_old_enable"));
         initHook(new AutoCollapse(), PrefsBridge.getBoolean("system_ui_control_auto_close"));
+        initHook(new TileOpenInFreeform(), PrefsBridge.getBoolean("system_ui_control_center_tile_freeform"));
         initHook(RedirectToNotificationChannelSetting.INSTANCE, PrefsBridge.getBoolean("system_ui_control_center_redirect_notice"));
         initHook(ControlCenterStyle.INSTANCE, PrefsBridge.getBoolean("system_control_center_unlock_old"));
         initHook(NotificationImportanceHyperOSFix.INSTANCE, PrefsBridge.getBoolean("system_settings_more_notification_settings"));

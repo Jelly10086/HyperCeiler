@@ -74,8 +74,11 @@ import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.SimplifyMainF
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.SkipCountDownLimit;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.AddSideBarExpandReceiver;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.BlurSecurity;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.FixSidebarPosition;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.RedirectBgmRecognition;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.SidebarAllAppsFreeform;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.UnlockPadSidebar;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.UnlockSidebarAppLimit;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.game.GamePerformanceWildMode;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.game.RemoveGameToast;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.game.RemoveMacroBlackList;
@@ -200,5 +203,8 @@ public class SecurityCenter extends BaseLoad {
         initHook(new VBVideoMode(), PrefsBridge.getBoolean("security_center_unlock_new_vb"));
         initHook(new GamePerformanceWildMode(), PrefsBridge.getBoolean("security_center_game_performance_wild_mode"));
         initHook(UnlockPadSidebar.INSTANCE, PrefsBridge.getBoolean("security_center_unlock_pad_sidebar") && isPad());
+        initHook(UnlockSidebarAppLimit.INSTANCE, PrefsBridge.getBoolean("security_center_unlock_sidebar_app_limit"));
+        initHook(SidebarAllAppsFreeform.INSTANCE, PrefsBridge.getBoolean("security_center_sidebar_all_apps_freeform"));
+        initHook(FixSidebarPosition.INSTANCE, PrefsBridge.getBoolean("security_center_fix_sidebar_position"));
     }
 }
