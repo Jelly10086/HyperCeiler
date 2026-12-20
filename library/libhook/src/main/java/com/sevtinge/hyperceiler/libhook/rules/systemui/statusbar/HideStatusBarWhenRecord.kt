@@ -159,7 +159,6 @@ object HideStatusBarWhenRecord : BaseHook() {
             true
         }.onFailure { err ->
             XposedLog.w(TAG, packageName, "Failed to set status bar alpha=$alpha", err)
-            false
         }.getOrDefault(false)
     }
 }
