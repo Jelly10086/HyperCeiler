@@ -77,12 +77,12 @@ object AppPrivacyThumbnailBlur : BaseHook() {
             name("onCreatePreferences")
             parameterTypes(Bundle::class.java, String::class.java)
         }.createAfterHook { param ->
-            param.thisObject?.let { ensurePreference(it, createIfMissing = true) }
+            ensurePreference(param.thisObject, createIfMissing = true)
         }
         fragmentClass.findMethod {
             name("onResume")
         }.createAfterHook { param ->
-            param.thisObject?.let { ensurePreference(it, createIfMissing = false) }
+            ensurePreference(param.thisObject, createIfMissing = false)
         }
     }
 
