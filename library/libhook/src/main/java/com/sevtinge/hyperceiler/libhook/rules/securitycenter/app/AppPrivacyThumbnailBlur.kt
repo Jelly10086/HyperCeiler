@@ -81,7 +81,6 @@ object AppPrivacyThumbnailBlur : BaseHook() {
         }
         fragmentClass.findMethod {
             name("onResume")
-            emptyParameter()
         }.createAfterHook { param ->
             param.thisObject?.let { ensurePreference(it, createIfMissing = false) }
         }
