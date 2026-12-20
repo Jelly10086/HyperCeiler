@@ -58,7 +58,7 @@ object HideStatusBarOnRecord : BaseHook() {
             sendRecordState(false)
         }
 
-        hookAllConstructors(MediaMuxer::class.java, object : IMethodHook() {
+        hookAllConstructors(MediaMuxer::class.java, object : IMethodHook {
             override fun after(param: HookParam) {
                 sendRecordState(true)
             }

@@ -57,14 +57,14 @@ object HideStatusBarWhenRecord : BaseHook() {
     override fun init() {
         registerHotReloadCleanup { releaseForHotReload() }
         if (Build.VERSION.SDK_INT >= 37) {
-            hookAllMethods(OS4_STATUS_BAR_VIEW_CLASS, "onAttachedToWindow", object : IMethodHook() {
+            hookAllMethods(OS4_STATUS_BAR_VIEW_CLASS, "onAttachedToWindow", object : IMethodHook {
                 override fun after(param: HookParam) {
                     val view = param.thisObject as? View
                     if (view != null) registerReceiverForView(view)
                 }
             })
         } else {
-            hookAllMethods(LEGACY_STATUS_BAR_CLASS, "onViewCreated", object : IMethodHook() {
+            hookAllMethods(LEGACY_STATUS_BAR_CLASS, "onViewCreated", object : IMethodHook {
                 override fun after(param: HookParam) {
                     val view = param.args.getOrNull(0) as? View
                     if (view != null) registerReceiverForView(view)
@@ -138,7 +138,11 @@ object HideStatusBarWhenRecord : BaseHook() {
     private fun findStatusBarSurface(view: View): SurfaceControl? {
         return runCatching {
             val viewRoot = Methods.callMethod(view, "getViewRootImpl")
-            val surface = Methods.callMethod(viewRoot, "getSurfaceControl") as? SurfaceControl
+            val surface = if (viewRoot != null) {
+                Methods.callMethod(viewRoot, "getSurfaceControl") as? SurfaceControl
+            } else {
+                null
+            }
             if (surface != null && surface.isValid) surface else null
         }.onFailure { err ->
             XposedLog.w(TAG, packageName, "Failed to look up status bar surface", err)
@@ -146,8 +150,7 @@ object HideStatusBarWhenRecord : BaseHook() {
     }
 
     private fun applySurfaceAlpha(surface: SurfaceControl?, alpha: Float): Boolean {
-        val valid = surface != null && surface.isValid
-        if (!valid) return false
+        if (surface == null || !surface.isValid) return false
         return runCatching {
             SurfaceControl.Transaction().use { transaction ->
                 transaction.setAlpha(surface, alpha)
