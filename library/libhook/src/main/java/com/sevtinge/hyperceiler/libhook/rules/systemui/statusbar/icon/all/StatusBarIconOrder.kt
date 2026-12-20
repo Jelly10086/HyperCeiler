@@ -24,6 +24,7 @@ import com.sevtinge.hyperceiler.common.utils.PrefsBridge
 import com.sevtinge.hyperceiler.libhook.base.BaseHook
 import com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion
 import io.github.lingqiqi5211.ezhooktool.core.findMethodOrNull
+import io.github.lingqiqi5211.ezhooktool.core.loadClassOrNull
 import io.github.lingqiqi5211.ezhooktool.xposed.dsl.afterHookConstructor
 import io.github.lingqiqi5211.ezhooktool.xposed.dsl.createAfterHook
 import io.github.lingqiqi5211.ezhooktool.xposed.dsl.getObjectFieldOrNull
@@ -98,7 +99,7 @@ object StatusBarIconOrder : BaseHook() {
         val utilsClass = loadClassOrNull(CLASS_ICON_MANAGER_UTILS)
         if (utilsClass != null) {
             val blockList = runCatching {
-                getStaticObjectField(utilsClass, FIELD_RIGHT_BLOCK_LIST) as? List<*>
+                BaseHook.getStaticObjectField(utilsClass, FIELD_RIGHT_BLOCK_LIST) as? List<*>
             }.getOrNull()
             blockList?.forEach { entry ->
                 val name = entry as? String
