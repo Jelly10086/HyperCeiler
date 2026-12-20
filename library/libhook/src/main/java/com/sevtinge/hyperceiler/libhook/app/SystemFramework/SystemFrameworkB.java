@@ -35,6 +35,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.AllDarkMod
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.BackgroundBlur;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.DisplayCutout;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.EnhanceRecentsVisibility;
+import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.MinAutoBrightness;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.ThemeProvider;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.UseAOSPScreenShot;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.freeform.DisableFreeformBlackList;
@@ -66,6 +67,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanProces
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanShareMenu;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.ClipboardWhitelist;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DeleteOnPostNotification;
+import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableAiWritingMenu;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableGestureMonitor;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisablePrestartFramework;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableMiuiLite;
@@ -149,6 +151,7 @@ public class SystemFrameworkB extends BaseLoad {
 
         // 显示
         initHook(new BackgroundBlur(), PrefsBridge.getBoolean("system_framework_background_blur_supported"));
+        initHook(new MinAutoBrightness(), PrefsBridge.getInt("system_framework_min_auto_brightness", 0) > 0);
         initHook(EnhanceRecentsVisibility.INSTANCE, PrefsBridge.getBoolean("system_framework_enhance_recents_visibility"));
         initHook(UseAOSPScreenShot.INSTANCE, PrefsBridge.getBoolean("system_ui_display_use_aosp_screenshot_enable"));
         initHook(new AllDarkMode(), PrefsBridge.getBoolean("system_framework_allow_all_dark_mode"));
@@ -195,6 +198,7 @@ public class SystemFrameworkB extends BaseLoad {
         initHook(new CleanShareMenu(), PrefsBridge.getBoolean("system_framework_clean_share_menu"));
         initHook(new CleanOpenMenu(), PrefsBridge.getBoolean("system_framework_clean_open_menu"));
         initHook(new CleanProcessTextMenu(), PrefsBridge.getBoolean("system_framework_clean_process_text_menu"));
+        initHook(new DisableAiWritingMenu(), PrefsBridge.getBoolean("system_framework_disable_ai_writing_menu"));
 
         if (isPad()) {
             // 小米/红米平板设置相关

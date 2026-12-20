@@ -35,6 +35,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.AllDarkMod
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.BackgroundBlur;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.DisplayCutout;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.EnhanceRecentsVisibility;
+import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.MinAutoBrightness;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.ThemeProvider;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.UseAOSPScreenShot;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.freeform.AllowAutoStart;
@@ -69,6 +70,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanProces
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanShareMenu;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.ClipboardWhitelist;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DeleteOnPostNotification;
+import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableAiWritingMenu;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableCleaner;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableGestureMonitor;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisablePrestartFramework;
@@ -133,6 +135,7 @@ public class SystemFrameworkV extends BaseLoad {
 
         // 显示
         initHook(DisplayCutout.INSTANCE, PrefsBridge.getBoolean("system_ui_display_hide_cutout_enable"));
+        initHook(new MinAutoBrightness(), PrefsBridge.getInt("system_framework_min_auto_brightness", 0) > 0);
         initHook(new BackgroundBlur(), PrefsBridge.getBoolean("system_framework_background_blur_supported"));
         initHook(EnhanceRecentsVisibility.INSTANCE, PrefsBridge.getBoolean("system_framework_enhance_recents_visibility"));
         initHook(UseAOSPScreenShot.INSTANCE, PrefsBridge.getBoolean("system_ui_display_use_aosp_screenshot_enable"));
@@ -148,6 +151,7 @@ public class SystemFrameworkV extends BaseLoad {
         initHook(new CleanShareMenu(), PrefsBridge.getBoolean("system_framework_clean_share_menu"));
         initHook(new CleanOpenMenu(), PrefsBridge.getBoolean("system_framework_clean_open_menu"));
         initHook(new CleanProcessTextMenu(), PrefsBridge.getBoolean("system_framework_clean_process_text_menu"));
+        initHook(new DisableAiWritingMenu(), PrefsBridge.getBoolean("system_framework_disable_ai_writing_menu"));
         initHook(new AllowUntrustedTouchForU(), PrefsBridge.getBoolean("system_framework_allow_untrusted_touch"));
         initHook(new AppLinkVerify(), PrefsBridge.getBoolean("system_framework_disable_app_link_verify"));
         initHook(new SpeedInstall(), PrefsBridge.getBoolean("system_framework_other_speed_install"));

@@ -490,6 +490,7 @@
     <string name="system_framework_clean_process_text_menu">Clean up text context menu</string>
     <string name="system_framework_clean_process_text_apps">Selected apps</string>
     <string name="system_framework_clean_process_text_apps_desc">The selected app won\'t appear in the text context menu</string>
+    <string name="system_framework_disable_ai_writing_menu">Remove AI Writing from text selection menu</string>
     <string name="system_framework_auto_start_menu">Restriction chain exemptions</string>
     <string name="system_framework_auto_start_apps">Selected apps</string>
     <string name="system_framework_auto_start_apps_desc">The selected app won\'t be restricted by the restriction chain and can start automatically</string>
@@ -505,6 +506,8 @@
     <string name="system_framework_other_rotation_button_desc">If forcing it doesn\'t work, you need to ensure that hiding the gesture line is not enabled in the system or module. \nIf you need to hide it, you can set the height of the navigation and navigation frame to 0dp in the custom navigation, and adjust the thickness of the gesture line to 0.00dp in the custom gesture line.</string>
     <string name="system_framework_other_thermal_brightness">Disable automatic screen brightness reduction</string>
     <string name="system_framework_other_thermal_brightness_more">Only automatically reduce screen brightness that isn\'t caused by thermal control</string>
+    <string name="system_framework_min_auto_brightness">Minimum auto brightness</string>
+    <string name="system_framework_min_auto_brightness_desc">Sets a lower bound for active auto brightness without affecting screen-off or manual levels</string>
     <string name="system_framework_other_disable_cleaner">Disable kill background apps</string>
     <string name="system_framework_other_disable_cleaner_desc">Experimental feature. May cause abnormal RAM usage.</string>
     <string name="system_framework_other_disable_thermal_desc">Disable the refresh rate and blur effect limit</string>
@@ -821,6 +824,10 @@
     <string name="system_ui_status_bar_wifi_at_left">Wi-Fi</string>
     <string name="system_ui_status_bar_mobile_network_at_left">Mobile network</string>
     <string name="system_ui_status_bar_swap_wifi_and_mobile_network">Swap Wi-Fi and mobile network icon</string>
+    <string name="system_ui_status_bar_auto_front_hidden_icons">Move hidden status bar icons forward</string>
+    <string name="system_ui_status_bar_auto_front_hidden_icons_summary">Move hidden status bar icon slots to the left for smoother control center pull-down animations</string>
+    <string name="system_ui_status_bar_custom_icon_order">Custom status bar icon order</string>
+    <string name="system_ui_status_bar_custom_icon_order_summary">Comma-separated slot names placed on the right from left to right, e.g. network_speed,vpn,alarm_clock,zen,volume,bluetooth,hotspot,hd,mobile,wifi</string>
     <string name="system_ui_status_bar_network_speed_at_right">Network speed</string>
     <string name="system_ui_status_bar_volume_at_right">Sound scene</string>
     <string name="system_ui_status_bar_hide_icon">Hide status bar when taking screenshot</string>
@@ -917,6 +924,7 @@
     <string name="system_control_center_qs_columns_horizontal">Columns (Horizontal)</string>
     <string name="system_ui_control_center_notification_disable_transparent">Disable transparent mode</string>
     <string name="system_ui_control_center_notification_disable_transparent_desc">Disable set notification background to transparent</string>
+    <string name="system_ui_control_center_hide_clear_all">Hide notification clear button</string>
     <string name="system_ui_control_center_media_control_progress">Progress bar</string>
     <string name="system_ui_control_center_media_control_progress_color_from_media">Use media color</string>
     <string name="system_ui_control_center_media_control_unlock_custom_actions">Remove custom action restrictions of some music app</string>
@@ -1026,10 +1034,20 @@
     <string name="system_showpct_use_blur">Use Advanced textures effect</string>
     <string name="system_ui_notification_freeform">Pull down Notification shade to open with floating window</string>
     <string name="system_ui_notification_freeform_desc">Notifications from Mi Push may not be supported</string>
+    <string name="system_ui_hide_heads_up_mini_bar">Hide floating notification bottom bar</string>
     <string name="system_ui_monet_title">Monet</string>
     <string name="system_ui_monet_overlay_custom">Customize theme color</string>
     <string name="system_ui_monet_overlay_custom_desc">Customize theme colors instead of fetching colors from system wallpaper</string>
     <string name="system_ui_monet_overlay_custom_color">Choose theme color</string>
+    <string name="system_ui_monet_theme_style">Color scheme</string>
+    <string name="system_ui_monet_theme_style_system">Follow system</string>
+    <string name="system_ui_monet_theme_style_tonal_spot">Tonal Spot</string>
+    <string name="system_ui_monet_theme_style_spritz">Spritz</string>
+    <string name="system_ui_monet_theme_style_vibrant">Vibrant</string>
+    <string name="system_ui_monet_theme_style_expressive">Expressive</string>
+    <string name="system_ui_monet_theme_style_rainbow">Rainbow</string>
+    <string name="system_ui_monet_theme_style_fruit_salad">Fruit Salad</string>
+    <string name="system_ui_monet_theme_style_monochromatic">Monochromatic</string>
     <string name="system_ui_qs_label">Quick switch tab</string>
     <string name="system_ui_notification_title">Notification</string>
     <string name="system_ui_other_notification_fix">Disable notification whitelist</string>
@@ -1558,6 +1576,10 @@
     <string name="screen_recorder_more_volume">Unlock more volume source</string>
     <string name="screen_recorder_more_volume_desc">Some versions aren\'t supported</string>
     <string name="screen_recorder_save_to_movies_desc">Specify the recording video save location to Movies/ScreenRecorder</string>
+    <string name="screen_recorder_hide_status_bar">Hide status bar while recording</string>
+    <string name="screen_recorder_hide_status_bar_desc">Hide the status bar during screen recording and restore it when recording stops (System UI restart required)</string>
+    <string name="screen_recorder_custom_save_path">Custom save location</string>
+    <string name="screen_recorder_custom_save_path_desc">Enter a relative or full path under DCIM/, Movies/, or Pictures/ (including mounted /storage/&lt;volume&gt;/Movies/...). Leave empty for default.</string>
     <!--Screenshot-->
     <string name="screenshot">Screenshot</string>
     <string name="screenshot_unlock_minimum_crop_limit">Remove the minimum crop image limit</string>
@@ -1614,6 +1636,8 @@
     <string name="security">Security</string>
     <string name="security_app_title">Show additional app details</string>
     <string name="security_app_summary">Add new fields to app into page:\n• App version number\n• User ID\n• Data directory\n• APK directory\n• Min SDK version\n• Target SDK version\n• Open with Play Store\n• Launch</string>
+    <string name="security_center_app_privacy_thumbnail_blur">Blur preview toggle in app info</string>
+    <string name="security_center_app_privacy_thumbnail_blur_desc">Show the recents blur preview toggle on app details pages, including system apps without launcher icons</string>
     <string name="security_app_sort_title">App management list sorting</string>
     <string name="security_app_sort_summary">Modify the default sorting of the manage apps list</string>
     <string name="security_restrict_app_title">Full restrictions</string>
